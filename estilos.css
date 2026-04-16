@@ -1,0 +1,223 @@
+/* estilos.css - Versión Estética Final */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* === VARIABLES Y BASE === */
+:root {
+    --color-primary: #007bff;
+    --color-secondary: #6c757d;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-light: #f8f9fa;
+    --color-dark: #343a40;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 95%;
+    max-width: 1300px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    /* Estilos estéticos unificados */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+    border-radius: 12px;
+}
+
+/* === TIPOGRAFÍA Y ESTRUCTURA === */
+h1 {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-primary);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: var(--color-secondary);
+    margin-top: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #dee2e6;
+    margin: 20px 0;
+}
+
+/* === FORMULARIOS Y ETIQUETAS === */
+
+/* Estilo base y refinamiento (UNIFICADO) */
+input[type="text"], input[type="number"], input[type="password"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    display: inline-block;
+    border: 1px solid #dee2e6; /* Borde más claro */
+    border-radius: 6px; /* Bordes ligeramente más redondeados */
+    box-sizing: border-box;
+    /* Añadir transición para el foco */
+    transition: border-color 0.3s, box-shadow 0.3s; 
+}
+
+/* Efecto de foco: Destacar el campo activo */
+input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus, textarea:focus, select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); 
+    outline: none; 
+}
+
+
+/* === TABLAS === */
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+}
+
+/* === TABLAS === */
+/* 🎯 Regla CLAVE para el orden: Ajustar el ancho de la columna "Acciones" */
+th:last-child, td:last-child {
+    width: 200px; /* Aseguramos suficiente espacio (200px es ideal para dos botones) */
+    min-width: 200px;
+    text-align: center; /* Centramos los botones en la celda */
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+th {
+    background-color: var(--color-dark);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #e2f2ff;
+}
+
+/* === BOTONES Y ACCIONES === */
+.btn {
+    display: inline-block; /* CRÍTICO: Permite que los botones compartan espacio */
+    padding: 10px 20px;
+    margin: 5px 2px; /* Reducimos el margen horizontal para ahorrar espacio */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Efecto Hover General */
+.btn:hover {
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary, input[type="submit"] {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover, input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+.btn-editar {
+    background-color: var(--color-warning);
+    color: var(--color-dark);
+}
+
+.btn-eliminar {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+.btn-editar:hover { 
+    background-color: #e0a800; 
+}
+.btn-eliminar:hover { 
+    background-color: #c82333; 
+}
+.btn-volver { 
+    background-color: var(--color-secondary); 
+    color: white; 
+}
+
+/* === MENSAJES Y NOTIFICACIONES === */
+.mensaje {
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    border-left: 5px solid;
+}
+
+.mensaje.exito {
+    background-color: #d4edda;
+    color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.mensaje.error {
+    background-color: #f8d7da;
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+/* === MÓDULO DE VENTAS ESPECÍFICO === */
+.venta-box {
+    background: #f0f8ff; 
+    padding: 25px;
+    border: none; 
+    border-radius: 8px;
+    margin-bottom: 30px;
+    /* Estilos estéticos unificados */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.venta-box h3 {
+    color: var(--color-primary);
+    margin-top: 0;
+    border-bottom: none;
+}
+
+.logout-link {
+    float: right;
+    font-size: 0.9em;
+    color: var(--color-secondary);
+    margin-top: -30px;
+}
+.logout-link:hover {
+    color: var(--color-danger);
+}
+
+/* Estilos específicos para la tabla de inventario del Vendedor */
+.stock-bajo {
+    background-color: #fff3cd; 
+    color: var(--color-danger);
+    font-weight: bold;
+}
